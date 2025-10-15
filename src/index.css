@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --grad-from: #e8ecf8;
+  --grad-via: #f6f7fb;
+  --grad-to: #e3d7f8;
+  --muted: rgb(0, 0, 0, 0.2);
+  --muted2: rgb(0, 0, 0, 0.6);
+  --bright: black;
+  --primary: rgba(98, 75, 251);
+  --label: rgb(0, 0, 0, 0.8);
+}
+
+.dark {
+  --grad-from: #0c1321;
+  --grad-via: #010102;
+  --grad-to: #2f064c;
+  --muted: rgb(255, 255, 255, 0.2);
+  --muted2: rgb(255, 255, 255, 0.6);
+  --bright: white;
+  --primary: rgba(98, 75, 251);
+  --label: rgb(255, 255, 255, 0.8);
+}
+
+.bg-gradient-app {
+  @apply bg-[linear-gradient(135deg,var(--grad-from),var(--grad-via),var(--grad-to))];
+}
+
+@theme inline {
+  --color-muted: var(--muted);
+  --color-muted2: var(--muted2);
+  --color-bright: var(--bright);
+  --color-primary: var(--primary);
+  --color-label: var(--label);
+}
+
+@layer components {
+  .btn-primary {
+    @apply flex justify-center items-center gap-2 py-1  mt-6 mb-6 rounded-md w-full bg-gradient-to-r from-[#327fff] via-[#7b3ffa] to-[#961afa] text-white cursor-pointer;
+  }
+}
